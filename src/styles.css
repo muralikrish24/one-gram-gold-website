@@ -1,0 +1,77 @@
+:root {
+  --green: #0f3d3a;
+  --gold: #b98a2e;
+  --gold-soft: #e9d8a6;
+  --paper: #f8f6f1;
+  --ink: #1d2826;
+  --muted: #6a7573;
+  --line: #e3dfd4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hind", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+.hero {
+  background: var(--green);
+  color: #fff;
+  text-align: left;
+  padding: 56px max(24px, calc((100% - 1100px) / 2)) 48px;
+  border-bottom: 4px solid var(--gold);
+}
+.hero h1 {
+  font-family: "Marcellus", serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 0 0 8px;
+  color: var(--gold-soft);
+}
+.hero p { margin: 0; font-size: 1.1rem; opacity: 0.9; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 28px 24px 56px; }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  justify-content: space-between; align-items: center;
+  margin-bottom: 24px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; cursor: pointer;
+  padding: 7px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+.chip.active { background: var(--green); color: #fff; border-color: var(--green); }
+.sort { color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.sort select {
+  font: inherit; padding: 7px 10px; border: 1px solid var(--line);
+  border-radius: 6px; background: #fff; color: var(--ink);
+}
+.chip:focus-visible, .sort select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+.card {
+  background: #fff; border: 1px solid var(--line);
+  border-radius: 6px; overflow: hidden;
+}
+.card-img { position: relative; aspect-ratio: 1; background: #f1ece0; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.badge {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--green); color: var(--gold-soft);
+  font-size: 0.8rem; font-weight: 600; padding: 3px 9px; border-radius: 3px;
+}
+.card-body { padding: 14px 16px 18px; }
+.card-cat { margin: 0 0 2px; font-size: 0.85rem; color: var(--muted); }
+.card-name { margin: 0 0 8px; font-family: "Marcellus", serif; font-weight: 400; font-size: 1.15rem; }
+.card-price { margin: 0; display: flex; align-items: baseline; gap: 10px; }
+.card-price strong { font-size: 1.25rem; color: var(--green); }
+.card-price s { color: var(--muted); font-size: 0.95rem; }
+
+.footer { text-align: center; padding: 24px; color: var(--muted); border-top: 1px solid var(--line); }
+@media (max-width: 480px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .card-body { padding: 10px 12px 14px; } }
